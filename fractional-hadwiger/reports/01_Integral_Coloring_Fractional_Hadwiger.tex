@@ -1,0 +1,190 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cm}{\operatorname{cm}}
+\newcommand{\hf}{h_{\mathrm f}}
+\newcommand{\chif}{\chi_{\mathrm f}}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\date{}
+\title{A counterexample to the integral-coloring\protect\\ fractional Hadwiger conjecture}
+\author{Sai Suhas Rangineeni}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni}}
+\begin{document}
+\maketitle
+\begin{abstract}
+I disprove the conjecture $\chi(G)\le h_{\mathrm f}(G)$ of Harvey and Wood, using the connected-matching construction in the September 2026 Hadwiger manuscript. A universal bound for the fractional Hadwiger number is proved directly by a vertex-price certificate. The resulting graphs have $h_{\mathrm f}(G)<26n/75+2/3<n/2\le\chi(G)$, with unbounded additive gap and asymptotic ratio at least $75/52$. The same construction disproves the fully fractional variant.
+\end{abstract}
+
+The fractional Hadwiger conjecture with integral coloring, recorded as part (b) of the Open Problem Garden entry~\cite{opg}, asserts that
+\[
+    \chi(G)\le\hf(G)
+\]
+for every finite simple graph. Harvey and Wood proposed this relaxation of the ordinary Hadwiger inequality: branch sets may be used fractionally, but the coloring side remains integral. Disproving the ordinary Hadwiger conjecture does not itself disprove this version, because allowing overlaps can increase the minor parameter. The objective is to bound that larger parameter for the same family of graphs.
+
+\section{Definitions and the construction input}
+All graphs are finite and simple. Write $n=|V(G)|$ and $\alpha(G)$ for the independence number. A \emph{connected matching} is a collection of pairwise vertex-disjoint edges such that, between the endpoint sets of every two of its edges, there is at least one edge of $G$. Its maximum cardinality is $\cm(G)$. The word connected here means pairwise touching, not merely connected in the line graph of a contraction.
+
+Two nonempty subsets of $V(G)$ \emph{touch} when they intersect or there is an edge with one endpoint in each. A \emph{bramble} $\B$ is a family of nonempty vertex sets inducing connected subgraphs, every two of which touch. Following Fox and Pedersen, as presented in Harvey and Wood~\cite{hw,fox,pedersen}, a fractional bramble consists of $\B$ and weights $w_S\in\R_{\ge0}$ for $S\in\B$ with
+\begin{equation}\label{capacity}
+    \sum_{S\in\B:\,v\in S} w_S\le 1\qquad(v\in V(G)).
+\end{equation}
+The fractional Hadwiger number $\hf(G)$ is the maximum of $\sum_{S\in\B}w_S$ over these choices. Repeated connected subgraphs with identical vertex sets can be merged by adding weights. Since the vertex set is finite, there are finitely many brambles; each feasible weight polytope is closed and contained in a cube $[0,1]^{|\B|}$. Hence the maximum exists. In particular, defining the parameter as a supremum makes no difference.
+
+For the independent sets $\ind(G)$, the fractional chromatic number $\chif(G)$ is the minimum of $\sum_{I\in\ind(G)}x_I$ over $x_I\ge0$ satisfying
+\begin{equation}\label{colorconstraints}
+    \sum_{I\ni v}x_I\ge1\qquad(v\in V(G)).
+\end{equation}
+This minimum is attained: singleton colors give a feasible solution, and truncating each weight at one preserves feasibility without increasing the objective. Thus the feasible search can be restricted to a compact cube. A proper integral coloring supplies a fractional coloring by placing weight one on each nonempty color class, so $\chif(G)\le\chi(G)$.
+
+The proof uses one substantive external input, the following theorem of the September 2026 manuscript~\cite[Theorem 1.1]{oai}.
+
+\begin{theorem}[Connected-matching construction]\label{construction}
+For every integer $L\ge1$, there exists a finite simple graph $G$ of order $n\ge L$ such that
+\[
+    \alpha(G)\le2,\qquad 100\cm(G)<n.
+\]
+\end{theorem}
+The released construction is not reproduced here. The proof of this statement has a reported Lean kernel replay in Bonnet's archive~\cite{bonnet}. The ordinary clique-minor bound in~\cite{oai} concerns disjoint branch sets. It does not directly bound overlapping fractional brambles. The next section supplies the required extension.
+
+\section{A fractional connected-matching bound}
+\begin{lemma}[A small-member transversal]\label{cover}
+For every bramble $\B$ in $G$, there exists a set $C\subseteq V(G)$ with
+\[
+    |C|\le2\cm(G)+1
+\]
+that intersects every member $S\in\B$ of cardinality at most two.
+\end{lemma}
+\begin{proof}
+Let $Q$ be the set of all vertices $v$ for which $\{v\}\in\B$. Because distinct singleton members touch, $Q$ induces a clique. Form a family $E_*$ of edges of $G$ consisting of every two-vertex member of $\B$, together with every edge whose two endpoints lie in $Q$. Two-vertex members are indeed edges, by connectedness.
+
+Every edge $e\in E_*$ contains a member $S_e\in\B$: take $S_e=e$ when $e\in\B$, or a singleton endpoint otherwise. If $e,f\in E_*$ are disjoint, then $S_e,S_f$ are disjoint. As they belong to one bramble, an edge joins them, and therefore an edge joins $e$ and $f$.
+
+Choose an inclusion-maximal matching $M\subseteq E_*$ and put $U=\bigcup_{e\in M}e$. The preceding observation shows that $M$ is a connected matching, so $|M|\le\cm(G)$. Maximality shows that every edge of $E_*$ meets $U$; an edge avoiding $U$ could otherwise be added. In particular, at most one vertex of $Q$ is outside $U$, since two such vertices would form an edge of $E_*$ avoiding $U$.
+
+Set $C=U\cup(Q\setminus U)$. Every singleton member of $\B$ meets $C$ by definition, and every two-vertex member meets $U\subseteq C$. Finally,
+\[
+    |C|=2|M|+|Q\setminus U|\le2\cm(G)+1.\qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Universal fractional bound]\label{fractionalbound}
+For every finite simple graph $G$,
+\begin{equation}\label{bound}
+    3\hf(G)\le |V(G)|+4\cm(G)+2.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix an arbitrary fractional bramble $(\B,w)$, and choose $C$ from Lemma~\ref{cover}. Assign each vertex the nonnegative price
+\[
+    p_v=\begin{cases}1,&v\in C,\\ 1/3,&v\notin C.\end{cases}
+\]
+Every member $S$ of the bramble has price at least one. If $|S|\ge3$, its three or more vertices each cost at least $1/3$. If $|S|\le2$, it contains a vertex in $C$, which already costs one. Nonemptiness excludes the empty-set case.
+
+Multiply the price inequality for each $S$ by $w_S\ge0$, sum over $\B$, and interchange the finite sums. By~\eqref{capacity},
+\begin{align*}
+ \sum_{S\in\B} w_S
+ &\le \sum_{S\in\B}w_S\sum_{v\in S}p_v\\
+ &= \sum_{v\in V(G)}p_v\sum_{S\in\B:\,v\in S}w_S\\
+ &\le \sum_{v\in V(G)}p_v\\
+ &=\frac{n+2|C|}{3}\\
+ &\le\frac{n+4\cm(G)+2}{3}.
+\end{align*}
+This bounds the objective for every feasible bramble and every nonnegative real weight assignment. Taking the maximum proves~\eqref{bound}.
+\end{proof}
+
+The argument is a direct feasible dual certificate for each bramble. It does not invoke linear-programming duality, integrality of a packing, or disjointness of the bramble members. Only the auxiliary matching $M$ is required to be disjoint.
+
+\section{Chromatic lower bound and separation}
+For any fractional coloring of a graph with $\alpha(G)\le2$, sum~\eqref{colorconstraints} over all vertices:
+\[
+    n\le \sum_{I\in\ind(G)}|I|x_I
+       \le2\sum_{I\in\ind(G)}x_I.
+\]
+Minimization gives $\chif(G)\ge n/2$. Together with the ordinary coloring inequality this yields
+\begin{equation}\label{colorbound}
+    \frac{n}{2}\le\chif(G)\le\chi(G).
+\end{equation}
+
+\begin{theorem}[Arbitrarily large counterexamples]\label{main}
+For every integer $L\ge1$, there exists a finite simple graph $G$ on $n\ge\max\{L,5\}$ vertices for which
+\begin{equation}\label{chain}
+    \hf(G)<\frac{26n}{75}+\frac23<\frac n2\le\chif(G)\le\chi(G).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{construction} with lower bound $\max\{L,5\}$. Theorem~\ref{fractionalbound} and the strict connected-matching bound imply
+\[
+  \hf(G)\le\frac{n+4\cm(G)+2}{3}
+  <\frac{n+4n/100+2}{3}=\frac{26n}{75}+\frac23.
+\]
+The middle inequality in~\eqref{chain} is equivalent to $23n>100$, which holds for $n\ge5$. Equation~\eqref{colorbound} supplies the rest.
+\end{proof}
+
+\begin{corollary}[Disproof of the integral-coloring variant]
+There exists a finite simple graph $G$ for which $\chi(G)>\hf(G)$. In fact, such graphs exist of arbitrarily large order, and they also satisfy $\chif(G)>\hf(G)$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} and use the right-hand inequalities of~\eqref{chain}. The strict middle inequality rules out equality as well. Since $L$ was arbitrary, the graph orders are unbounded.
+\end{proof}
+
+
+\section{Quantitative consequences}
+On the same graph family,
+\begin{align*}
+   \chif(G)-\hf(G)&>\frac{23n}{150}-\frac23,\\
+   \frac{\chif(G)}{\hf(G)}&>\frac{75n}{52n+100}.
+\end{align*}
+The ratio is well defined because $n\ge5$ and the unit-weight bramble consisting of a single vertex shows $\hf(G)\ge1$. The first inequality follows by subtracting the upper bound on $\hf(G)$ from the lower bound on $\chif(G)$; the second follows by dividing. Consequently, the additive gap is unbounded. For any real $c$ with $0\le c<75/52$, there are arbitrarily large graphs with $\chif(G)>c\hf(G)$, since $75n/(52n+100)$ tends to $75/52$. These statements remain valid with $\chi(G)$ replacing $\chif(G)$ on the left. They are lower bounds on the achievable separation, not a determination of the optimal constant.
+
+\section{Formalization and scope}
+The accompanying Lean development defines the fractional parameters
+using real weights. It establishes attainment for both parameters,
+the universal fractional bound, the two conjecture negations, and
+the quantitative separations. The final module imports the graph
+construction from Bonnet's pinned Lean archive~\cite{bonnet} and
+identifies its connected-matching parameter with the one used here.
+
+\paragraph{Verification.} Lean 4.33.0 compiled the two negations and
+their quantitative corollaries. Kernel replay included the upstream
+construction module. The transitive audit of 15 declarations found
+only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The verifier and its logs accompany this manuscript. An independent
+diagnostic checked the transversal construction on all 1,099 labeled
+graphs of orders one through five and on 811,868 pairwise-touching
+families of singleton and edge sets.
+
+The graph existence theorem is due to OpenAI~\cite{oai}.
+Ryan gives the fractional bound and both disproofs independently in
+Section 5.1 of~\cite{ryan}. This manuscript provides a separate proof
+and Lean formalization of the fractional consequences.
+
+\paragraph{AI assistance.}
+I relied heavily on OpenAI's GPT-6 and GPT-6.2 to write and revise
+this manuscript, explore proof strategies, check arguments, and prepare
+verification materials. I directed the research and take responsibility
+for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{hw} D. J. Harvey and D. R. Wood, \emph{Parameters tied to treewidth}, J. Graph Theory 84 (2017), 364--385. \href{https://arxiv.org/abs/1312.3401}{arXiv:1312.3401}.
+\bibitem{fox} J. Fox, \emph{Constructing dense graphs with sublinear Hadwiger number}, J. Combin. Theory Ser. B 101 (2011), 331--336. \href{https://arxiv.org/abs/1108.4953}{arXiv:1108.4953}.
+\bibitem{pedersen} A. S. Pedersen, \emph{Contributions to the Theory of Colourings, Graph Minors, and Independent Sets}, PhD thesis, University of Southern Denmark, 2011.
+\bibitem{opg} D. R. Wood, \emph{Fractional Hadwiger}, Open Problem Garden, 16 March 2014, \href{https://openproblemgarden.org/op/fractional_hadwiger}{problem statement}.
+\bibitem{oai} OpenAI, \emph{A counterexample to Hadwiger's conjecture}, manuscript dated 23 September 2026, Theorem 1.1, \href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}{pinned source and Lean development}; \href{https://wcook04.github.io/plectis-atlas/papers/A-counterexample-to-Hadwigers-conjecture-September-23-2026.html}{paper text}.
+\bibitem{ryan} J. Ryan, \emph{The Duchet--Meyniel bound is asymptotically sharp for graphs with independence number two}, November 2026, \href{https://aixiv.online/abs/2611.02966}{preprint record}, Section 5.1.
+\bibitem{bonnet} \'{E}. Bonnet, \emph{Hadwiger counterexample: Lean formalization}, Lax archive identifier lax-342547, \href{https://github.com/EdouardBonnet/hadwiger-counterexample}{repository}, reported kernel replay 11 October 2026.
+\end{thebibliography}
+\end{document}

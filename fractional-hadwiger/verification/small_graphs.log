@@ -1,0 +1,7 @@
+PASS n=1: 1 labeled graphs; 2 pairwise-touching small-set families
+PASS n=2: 2 labeled graphs; 11 pairwise-touching small-set families
+PASS n=3: 8 labeled graphs; 167 pairwise-touching small-set families
+PASS n=4: 64 labeled graphs; 6990 pairwise-touching small-set families
+PASS n=5: 1024 labeled graphs; 804698 pairwise-touching small-set families
+PASS TOTAL: 1099 labeled graphs; 811868 families
+Elapsed: 4.215 s

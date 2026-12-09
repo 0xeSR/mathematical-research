@@ -1,0 +1,5 @@
+replaying Lax342547Proofs.Construction
+replaying FractionalHadwigerExtrema
+replaying FractionalHadwigerCore
+replaying FractionalHadwiger
+PASS: Kernel replay completed for all four modules.

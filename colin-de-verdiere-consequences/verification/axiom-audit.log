@@ -1,0 +1,15 @@
+PASS: ColinDeVerdiere.arnold_dimension: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.mu_dimension: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.extracted_family: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.complement_edges_lt: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.stress_dimension: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.stress_dimension_real: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.fixed_graph_bounds: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.fixed_margin_family: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.asymptotic_family: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.asymptotic_complement: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.asymptotic_sequence: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.not_complement_conjecture: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.not_extremal_conjecture: Classical.choice, Quot.sound, propext
+PASS: ColinDeVerdiere.not_stress_freeness_conjecture: Classical.choice, Quot.sound, propext
+PASS: all 14 declarations use only permitted axioms.

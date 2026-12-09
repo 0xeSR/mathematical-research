@@ -1,0 +1,121 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Borcea's mean-deviation bound for at most three distinct zeros}}
+\title{Borcea's mean-deviation bound for at most three distinct zeros}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every complex polynomial of degree at least two with at most three
+distinct zeros, each zero is within its first centered mean deviation
+of a critical point. The multiplicities are arbitrary. A weighted
+form gives a zero of a three-point Cauchy transform near a support
+point of minimum mass.
+\end{abstract}
+\section{Statement}
+Let $P$ have degree $n\ge2$ and zeros $z_1,\ldots,z_n$, counted with
+multiplicity. Write
+\[
+ \sigma_1(P)=\inf_{c\in\mathbb C}\frac1n\sum_{j=1}^n|z_j-c|.
+\]
+If $P$ has at most three distinct zeros, then every zero of $P$ has
+distance at most $\sigma_1(P)$ to some zero of $P'$. Monotonicity of
+power means gives the same conclusion with $\sigma_p$ for $p\ge1$.
+Khavinson et al.~\cite{borcea} give the quadratic-moment result for
+three distinct zeros and record the first-moment result for cubics.
+
+\section{A quadratic disk lemma}
+Suppose $u_1,u_2$ lie in $|z|\le R$, and
+\[
+ (w_1-u_1)(w_2-u_2)+(w_1-u_2)(w_2-u_1)=0.
+\]
+Then at least one of $w_1,w_2$ lies in $|z|\le R$.
+Assume $|w_1|>R$. The map $u\mapsto v=(w_1-u)^{-1}$ takes the
+disk to the convex disk
+\[
+ (|w_1|^2-R^2)|v|^2-2\operatorname{Re}(w_1v)+1\le0 ,
+\]
+as follows from $|w_1v-1|\le R|v|$. This disk excludes zero. The
+average $\bar v$ of the two images lies in the disk. The apolarity
+identity gives $w_2=w_1-\bar v^{-1}$, so $|w_2|\le R$.
+For the quadratic $F(z)=Nz^2-Az+B$, the displayed identity for its
+two roots is equivalent to $B-\tfrac A2(u_1+u_2)+Nu_1u_2=0$.
+
+\section{Proof}
+A multiple zero of $P$ is already critical. Translate a simple
+zero to zero and suppose the other distinct zeros are $a,b$.
+Write $P(z)=Cz(z-a)^r(z-b)^s$ with $r,s\ge1$,
+$d=r+s$ and $n=d+1$. The derivative contains the factor
+\[
+ F(z)=nz^2-Az+ab,\qquad A=(s+1)a+(r+1)b.
+\]
+Put
+\[
+ u_\pm=\frac{ra+sb\ \pm i\sqrt{rsn}(b-a)}{nd}.
+\]
+Then $u_++u_-=2(ra+sb)/(nd)$ and
+\[
+ u_+u_-=\frac{r(s+1)a^2-2rsab+s(r+1)b^2}{n^2d}.
+\]
+Substitution in $ab-\tfrac A2(u_++u_-)+nu_+u_-$ gives zero:
+the square terms cancel and the mixed coefficient after multiplying
+by $nd$ is $nd-d^2-d=0$.
+
+Write $nu_\pm=\alpha_\pm a+\beta_\pm b$ with
+$\alpha_\pm=(r\mp i\sqrt{rsn})/d$ and
+$\beta_\pm=(s\pm i\sqrt{rsn})/d$. The coefficients sum to one,
+and their squared moduli are $r(s+1)/d\le r^2$ and
+$s(r+1)/d\le s^2$. For all $c\in\mathbb C$,
+\[
+ n|u_\pm|
+ =|c+\alpha_\pm(a-c)+\beta_\pm(b-c)|
+ \le |c|+r|a-c|+s|b-c|.
+\]
+Taking the infimum bounds both $|u_\pm|$ by $\sigma_1(P)$.
+The disk lemma then gives the required zero of $F$.
+
+For two distinct zeros the simple target is handled by
+$P(z)=Cz(z-b)^s$. Its derivative vanishes at $b/(s+1)$ and
+$\sigma_1(P)=|b|/(s+1)$ by the triangle inequality and the
+choice $c=b$. In the one-zero case the zero is multiple.
+
+\section{Weighted extension}
+Let $\mu$ have two or three distinct support points and let $a$ be
+one of minimum mass. Translate $a$ to zero and divide the masses by
+its mass to get relative masses $1,r,s$ with $r,s\ge1$ in the
+three-point case. The numerator of $\sum_x\mu(\{x\})/(z-x)$,
+after removing the common normalizing factor, is $F$ above and
+does not vanish at a pole. The proof uses $r,s\ge1$ and therefore
+applies to real weights. The two-point case gives the corresponding
+linear numerator. Thus some zero $w$ of the Cauchy transform satisfies
+\[
+ |w-a|\le\inf_c\sum_x\mu(\{x\})|x-c|.
+\]
+The case of four or more distinct polynomial zeros remains outside this theorem.
+
+\paragraph{Formal verification.}
+Lean 4.33.0 verifies the theorem for an arbitrary complex polynomial of
+degree at least two with at most three distinct zeros, using the actual
+root multiplicities. The checked statement compares a critical point
+with the infimum over all centers. Lean also checks the real-weight
+quadratic numerator bound used for the weighted extension. The
+Cauchy-transform identification is given above.
+
+\paragraph{AI assistance.}
+I relied heavily on OpenAI's GPT-6 and GPT-6.2 to write and revise
+this manuscript, explore proof strategies, check arguments, and prepare
+verification materials. I directed the research and take responsibility
+for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{borcea}
+D. Khavinson, R. Pereira, M. Putinar, E. B. Saff and S. Shimorin,
+\emph{Borcea's variance conjectures on the critical points of
+polynomials}. \href{https://arxiv.org/abs/1010.5167}{arXiv:1010.5167}.
+\end{thebibliography}
+\end{document}

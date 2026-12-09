@@ -1,0 +1,16 @@
+PASS: FractionalHadwiger.small_member_cover: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.weighted_bramble_bound: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.fractional_hadwiger_matching_bound: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.fractional_chromatic_lower: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.fractional_chromatic_le_chromatic: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.fractional_hadwiger_isGreatest: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.fractional_chromatic_isLeast: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.matching_number_bridge: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.construction_from_archive: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.final_separation: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.final_attained_separation: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.not_integral_fractional_hadwiger: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.not_fully_fractional_hadwiger: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.final_additive_gap: Classical.choice, Quot.sound, propext
+PASS: FractionalHadwiger.final_multiplicative_gap: Classical.choice, Quot.sound, propext
+PASS: all 15 audited declarations use only permitted axioms.

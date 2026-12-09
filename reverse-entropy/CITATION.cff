@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "If you cite this work, cite the manuscript in the reports directory."
+title: "Lean audit of the reverse entropy counterexample"
+authors:
+  - given-names: Sai Suhas
+    family-names: Rangineeni

@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+pdfauthor={Sai Suhas Rangineeni},
+pdftitle={Three consequences of the 2026 Colin de Verdiere construction},
+pdfsubject={Conditional deductions for graph complements, extremal edges, and generic stresses}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\stress}{\mathcal S}
+\title{\textbf{Three consequences of the 2026\\Colin de Verdi\`ere construction}\\[0.4em]
+\large Graph complements, extremal edges, and generic stresses}
+\author{Sai Suhas Rangineeni}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Theorems 1.2 and 3.1 of the September 2026 preprint
+\emph{A counterexample to the Colin de Verdi\`ere chromatic conjecture}
+imply failures of three further conjectures: the Kotlov--Lov\'asz--Vempala
+graph-complement inequality for the ordinary invariant $\mu$, the extremal
+edge bound asked by Nevo and Tait, and Nevo's generic stress-freeness
+conjecture. I give the complete deductions. The complement sum can be
+less than $(1/2+\varepsilon)n$, and the latter two conjectures fail by a
+quadratic dimension margin. Lean verifies all three deductions
+conditional on the two upstream theorem statements.
+\end{abstract}
+
+\section{Result and its dependency}
+
+All graphs are finite and simple. Write $n=|V(G)|$, $e(G)=|E(G)|$,
+$\alpha(G)$ for the independence number, $\omega(G)$ for the clique
+number, and $\overline G$ for the complement.
+
+\begin{theorem}[Consequences of the cited construction]\label{thm:main}
+Assume Theorems 1.2 and 3.1 of the pinned version of \cite{construction}.
+Then, for every $\varepsilon>0$, there are graphs $G$ of arbitrarily
+large even order $n$ for which
+\begin{equation}\label{eq:asym-sum}
+ \mu(G)+\mu(\overline G)<(1/2+\varepsilon)n.
+\end{equation}
+Moreover, there are graphs of arbitrarily large even order $n\ge64$
+such that, with $t=n/2$,
+\begin{align}
+ \mu(G)+\mu(\overline G)&<3n/4-1<n-2, \label{eq:fixed-sum}\\
+ \mu(G)&\le t, \label{eq:mu-t}\\
+ e(G)-\left(tn-\binom{t+1}{2}\right)
+ &>\frac{7n^2}{64}-\frac n4>0. \label{eq:edge-gap}
+\end{align}
+Every generic placement of these latter graphs in $\R^t$ has a stress
+space of dimension greater than $7n^2/64-n/4$.
+\end{theorem}
+
+The conjecture $\mu(G)+\mu(\overline G)\ge n-2$ is attributed to
+Kotlov, Lov\'asz and Vempala \cite{klv}; McCarty states it as
+Conjecture 7 \cite{mccarty}. Her Conjecture 4 records the proposed bound
+$e(G)\le tn-\binom{t+1}{2}$ when $\mu(G)\le t$ and $n\ge t$, attributing
+the question to Nevo and independently to Tait. Nevo's Conjecture 1.5
+asserts that $\mu(G)\le k$ implies generic $k$-stress freeness
+\cite{nevo}. Thus the theorem contradicts all three statements.
+
+These are three consequences of one construction. Their validity as
+counterexamples depends on the two named source theorems. The
+dimension arguments and numerical comparisons are proved below;
+the underlying existence theorem is credited to its source.
+
+\section{Definitions and the extracted graph family}
+
+A Colin de Verdi\`ere matrix for $G$ is a real symmetric matrix $A$,
+indexed by $V(G)$, with negative off-diagonal entries on edges, zero
+off-diagonal entries on nonedges, exactly one negative eigenvalue
+(counting multiplicity), and the \emph{Strong Arnold Property}:
+\begin{equation}\label{eq:sap}
+ AX=0,\quad X=X^{\mathsf T},\quad X_{ii}=0,\quad
+ X_{ij}=0\ (ij\in E(G)) \quad\Longrightarrow\quad X=0.
+\end{equation}
+Its diagonal is unrestricted. The parameter $\mu(G)$ is the largest
+kernel dimension among these matrices. A componentwise convention for
+disconnected graphs also satisfies the bounds used here; see the
+remark after Lemma~\ref{lem:sap}.
+
+The clique blow-up $H[K_s]$ replaces each base vertex by $s$ mutually
+adjacent vertices; base edges give all edges between their two
+replacement cliques.
+
+\begin{proposition}[Extracted construction]\label{prop:family}
+Under the source theorems in Theorem~\ref{thm:main}, there is a
+constant $\beta_*>0$ such that, for each fixed
+$0<\beta\le\beta_*$, graphs of arbitrarily large even order $n$ satisfy
+\begin{equation}\label{eq:family}
+ \alpha(G)\le2,\qquad
+ \omega(G)<\beta n,\qquad
+ \mu(G)+1<n/2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Theorem 1.2 of \cite{construction} supplies $a_*>0$ and, for any
+$\beta>0$, arbitrarily large base graphs $H$ with $\alpha(H)\le2$
+and properties G1--G3. Set $a=\min\{a_*,1\}$. G1 remains valid:
+its permitted class sizes have only decreased. Theorem 3.1 supplies
+$\beta_0(a)>0$ and $m_0(a)$.
+
+Fix $\beta\le\beta_0(a)$, then select $H$ of order $m\ge m_0(a)$.
+Theorem 3.1 gives $\mu(H[K_s])+1<ms/2$ for all sufficiently large
+integers $s$.
+
+G3 supplies distinct nonadjacent vertices across any two sets of
+size at least $\beta m$, explicitly allowing overlap.
+Applying it with both sets equal to a clique yields
+$\omega(H)<\beta m$.
+For $G=H[K_s]$, independent sets project injectively to independent
+sets of $H$, while cliques project to cliques of $H$. Consequently
+$\alpha(G)=\alpha(H)\le2$ and
+$\omega(G)=s\omega(H)<\beta ms$.
+Taking arbitrarily large even $s$ makes $n=ms$ even and proves the
+claim with $\beta_*=\beta_0(a)$.
+\end{proof}
+
+The order of choices is
+\[
+ a\ \longrightarrow\ \beta\ \longrightarrow\ H,m\
+ \longrightarrow\ s.
+\]
+The threshold on $s$ may depend on the chosen $H$. No uniform threshold
+over all base graphs is needed. This proves existence at arbitrarily
+large orders, not at every even order. In particular, the numerical
+condition $n\ge64$ below is not a claim that a 64-vertex example exists.
+
+\section{Sparse complements and a Strong Arnold Property bound}
+
+\begin{lemma}\label{lem:density}
+If $\alpha(G)\le2$ and $\omega(G)<\beta n$, then, for $F=\overline G$,
+\begin{equation}\label{eq:density}
+ \Delta(F)<\beta n,\qquad
+ e(F)<\frac{\beta n^2}{2},\qquad
+ e(G)>\frac{(1-\beta)n^2}{2}-\frac n2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any vertex $v$, the set $N_F(v)$ is a clique in $G$. Otherwise,
+two nonadjacent members of $N_F(v)$ together with $v$ would be an
+independent triple in $G$. Hence
+$\deg_F(v)\le\omega(G)<\beta n$.
+Sum degrees in $F$ and use $e(G)+e(F)=\binom n2$.
+\end{proof}
+
+\begin{lemma}[Dimension bound]\label{lem:sap}
+For any nonempty graph $J$ with $N$ vertices and $e$ edges,
+\begin{equation}\label{eq:dimension}
+ \frac{\mu(J)(\mu(J)+1)}2\le N+e.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $A$ be an admissible matrix and let $r=\dim\ker A$. The case
+$r=0$ is immediate. Otherwise choose an $N\times r$ matrix $U$ whose
+columns are a basis of $\ker A$. For $Z\in\Sym_r(\R)$, put
+$X=UZU^{\mathsf T}$. This is symmetric and $AX=0$.
+
+Define the linear map
+\[
+ \Phi:\Sym_r(\R)\longrightarrow\R^{N+e}
+\]
+by recording the $N$ diagonal entries of $X$ and one entry $X_{ij}$
+for each unordered edge $ij$ of $J$.
+If $\Phi(Z)=0$, the Strong Arnold Property \eqref{eq:sap} gives $X=0$.
+Because $U$ has full column rank, it has a left inverse $L$.
+Therefore
+\[
+ Z=LXL^{\mathsf T}=0.
+\]
+Thus $\Phi$ is injective. Its domain has dimension $r(r+1)/2$,
+and its target has dimension $N+e$. This proves the inequality for
+every admissible $r$, hence also for the maximum $r=\mu(J)$.
+\end{proof}
+
+\begin{remark}
+If one defines the parameter of a disconnected graph as the maximum
+of its component parameters, apply the lemma to a maximizing
+component $C$ and use $|V(C)|+e(C)\le N+e$.
+Under the direct whole-matrix definition, the proof already applies
+to disconnected graphs. The edgeless cases satisfy the inequality
+under either convention.
+\end{remark}
+
+Combining the two lemmas for the graphs in
+Proposition~\ref{prop:family} gives
+\begin{equation}\label{eq:complement-small}
+ \mu(F)^2\le\mu(F)(\mu(F)+1)
+ \le2n+2e(F)<2n+\beta n^2.
+\end{equation}
+This estimate is the additional bridge from the source's small
+$\mu(G)$ to a small sum for $G$ and its complement.
+
+\section{Failure of the graph-complement inequality}
+
+Choose
+\[
+ 0<\beta\le\min\{\beta_*,1/32\}
+\]
+and take a graph from Proposition~\ref{prop:family} with $n\ge64$.
+Since $2/n\le1/32$, equation \eqref{eq:complement-small} yields
+\[
+ \mu(\overline G)^2<2n+\beta n^2\le n^2/16.
+\]
+The parameter is nonnegative, so $\mu(\overline G)<n/4$. Therefore
+\[
+ \mu(G)+\mu(\overline G)
+ <\frac n2-1+\frac n4
+ =\frac{3n}{4}-1
+ <n-2.
+\]
+This proves \eqref{eq:fixed-sum} and contradicts the proposed
+graph-complement inequality.
+
+For the stronger statement \eqref{eq:asym-sum}, fix any
+$\varepsilon>0$, take
+\[
+ 0<\beta\le\min\{\beta_*,1/32,\varepsilon^2/2\},
+ \qquad
+ n\ge\max\{64,4/\varepsilon^2\}.
+\]
+Then
+\[
+ \mu(\overline G)^2<2n+\beta n^2\le\varepsilon^2n^2,
+\]
+and hence
+\[
+ \mu(G)+\mu(\overline G)
+ <\left(\frac12+\varepsilon\right)n-1
+ <\left(\frac12+\varepsilon\right)n.
+\]
+Arbitrarily large even blow-up sizes satisfy the required threshold.
+Thus the deficiency from $n-2$ is linear, with an asymptotic
+coefficient at least $1/2-\varepsilon$.
+
+\section{Failure of the extremal edge bound}
+
+Return to $\beta\le\min\{\beta_*,1/32\}$ and an even $n\ge64$.
+Put $t=n/2$. Then $t$ is an integer, $n\ge t$, and
+$\mu(G)<n/2-1<t$. The conjecture's proposed upper bound is
+\[
+ tn-\binom{t+1}{2}
+ =\frac{3n^2}{8}-\frac n4.
+\]
+Lemma~\ref{lem:density} gives
+\begin{align*}
+ e(G)-\left(tn-\binom{t+1}{2}\right)
+ &>\frac{(1-\beta)n^2}{2}-\frac n2
+       -\frac{3n^2}{8}+\frac n4\\
+ &=\left(\frac18-\frac\beta2\right)n^2-\frac n4\\
+ &\ge\frac{7n^2}{64}-\frac n4>0.
+\end{align*}
+This proves \eqref{eq:edge-gap}. Using a value of $t$ larger than
+$\mu(G)$ is legitimate because the conjecture quantifies over every
+integer $t$ satisfying its hypotheses. No exact computation of
+$\mu(G)$ is needed.
+
+The examples also violate the weaker inequality
+\begin{equation}\label{eq:weaker}
+ e(G)\le(\mu(G)+1)n-\binom{\mu(G)+2}{2},
+\end{equation}
+which McCarty obtains from the graph-complement conjecture in
+Observation 9 \cite{mccarty}.
+Indeed, $f(x)=nx-x(x+1)/2$ is strictly increasing on $[0,n/2]$
+when $n>1$. Since $\mu(G)+1<n/2$, the right side of
+\eqref{eq:weaker} is less than $f(n/2)$, already strictly below
+$e(G)$.
+
+\section{Failure of generic stress freeness}
+
+Let $k=n/2$ for the same graph. Then $\mu(G)\le k$ and
+$n\ge k+1$. A generic placement $p:V(G)\to\R^k$ affinely spans
+$\R^k$. Define its equilibrium matrix $R$ to have $kn$ rows and
+$e(G)$ columns. For an edge $uv$, its column has
+$p(u)-p(v)$ in the $u$ block, $p(v)-p(u)$ in the $v$ block,
+and zeros elsewhere. A stress is an edge weighting $w\in\ker R$;
+equivalently,
+\[
+ \sum_{u:uv\in E(G)}
+ w_{uv}\bigl(p(v)-p(u)\bigr)=0
+ \quad\text{at every vertex }v.
+\]
+These are the standard stress equations used in \cite{nevo}.
+
+For any $b\in\R^k$ and any skew-symmetric $k\times k$ matrix $B$,
+the vertex velocities $q(v)=b+Bp(v)$ lie in the left kernel of $R$.
+For an edge, their scalar product with its column is
+\[
+ (p(u)-p(v))^{\mathsf T}B(p(u)-p(v))=0.
+\]
+The space of these velocities has dimension
+$k+k(k-1)/2=\binom{k+1}{2}$.
+To check independence, if $b+Bp(v)=0$ for all $v$, subtract the
+equation at one fixed vertex. The resulting differences span
+$\R^k$, so $B=0$ and then $b=0$.
+Rank--nullity on the left kernel therefore gives
+\[
+ \rank R\le kn-\binom{k+1}{2}.
+\]
+Another application of rank--nullity, now to the columns, gives
+\[
+ \dim\stress(G,p)=\dim\ker R
+ =e(G)-\rank R
+ \ge e(G)-kn+\binom{k+1}{2}
+ >\frac{7n^2}{64}-\frac n4>0.
+\]
+Thus every generic placement has a nonzero stress, despite
+$\mu(G)\le k$. This contradicts Nevo's Conjecture 1.5 and completes
+the proof of Theorem~\ref{thm:main}.
+
+\section{Asymptotic interpretation and verification scope}
+
+Choose $\beta_j\downarrow0$ and then graphs of even orders
+$n_j\to\infty$ as in Proposition~\ref{prop:family}. The same argument
+establishes
+\[
+ \frac{e(G_j)}{\binom{n_j}{2}}\longrightarrow1,\qquad
+ \frac{\mu(\overline{G_j})}{n_j}\longrightarrow0,\qquad
+ \limsup_{j\to\infty}
+ \frac{\mu(G_j)+\mu(\overline{G_j})}{n_j}\le\frac12.
+\]
+In this family the edge density tends to one while the complement
+contributes a sublinear amount to the parameter sum. The argument
+does not establish that the last limit equals $1/2$ or that this
+constant is optimal.
+
+Lean 4.33.0 verifies all three conjecture negations from two
+explicit hypotheses for the pinned source. The hypothesis
+\texttt{SourceBaseGraphs} encodes Theorem 1.2.
+The hypothesis \texttt{SourceMatrixObstruction} encodes Theorem 3.1. Lean also checks the Strong
+Arnold Property dimension bound, the edge and stress margins, and
+the asymptotic estimates. Its stress dimension bound holds for
+every placement. The replay and transitive axiom audit of 14
+declarations are included with the Lean source. The two upstream
+proofs are external mathematical inputs.
+
+The conclusion concerns the ordinary Colin de Verdi\`ere invariant
+$\mu$. It makes no corresponding claim for unrestricted maximum
+nullity or for positive semidefinite variants. The source yields an
+existence family; this note does not supply a small adjacency matrix.
+
+
+\subsection*{Reproducible source identification}
+
+Reference \cite{construction} was inspected at repository commit:
+\begin{center}
+\small\texttt{fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb}
+\end{center}
+The 131-page primary PDF has SHA-256:
+\begin{center}
+\scriptsize\texttt{97677c7a183884f099bff03396dacf857ae723f03aa9485819bfb1c52273d4be}
+\end{center}
+The relevant statements are Theorem 1.2 on printed page 5 and
+Theorem 3.1 on printed page 15. Their numbering refers to that PDF.
+The source for this note is a complete, standalone \LaTeX\ file
+using standard mathematical typesetting packages.
+
+\clearpage
+\paragraph{AI assistance.}
+I relied heavily on OpenAI's GPT-6 and GPT-6.2 to write and revise
+this manuscript, explore proof strategies, check arguments, and prepare
+verification materials. I directed the research and take responsibility
+for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{construction}
+OpenAI.
+\emph{A counterexample to the Colin de Verdi\`ere chromatic conjecture}.
+Preprint, 23 September 2026. Pinned primary PDF:
+\href{https://raw.githubusercontent.com/openai/math/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-counterexample-to-the-Colin-de-Verdiere-chromatic-conjecture-September-23-2026/paper.pdf}
+{Theorems 1.2 and 3.1, repository snapshot}.
+
+\bibitem{mccarty}
+Rose McCarty.
+\emph{The Extremal Function and Colin de Verdi\`ere Graph Parameter}.
+Electronic Journal of Combinatorics \textbf{25}(2) (2018), \#P2.32.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v25i2p32/pdf/}
+{Primary PDF}. See Conjectures 4 and 7 and Observation 9.
+
+\bibitem{nevo}
+Eran Nevo.
+\emph{Embeddability and stresses of graphs}.
+Combinatorica \textbf{27}(4) (2007), 465--472.
+Author version, \emph{On Embeddability and Stresses of Graphs},
+2 January 2007:
+\href{https://pi.math.cornell.edu/~eranevo/homepage/minor12.pdf}
+{Primary PDF}. See Conjecture 1.5 and Section 2.
+
+\bibitem{klv}
+Andrew Kotlov, L\'aszl\'o Lov\'asz and Santosh Vempala.
+\emph{The Colin de Verdi\`ere number and sphere representations of a graph}.
+Combinatorica \textbf{17} (1997), 483--521.
+\href{https://doi.org/10.1007/BF01195002}{doi:10.1007/BF01195002}.
+\end{thebibliography}
+
+\end{document}

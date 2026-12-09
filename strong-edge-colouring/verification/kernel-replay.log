@@ -1,0 +1,6 @@
+replaying StrongEdgeColouring
+replaying StrongEdgeGraph
+replaying StrongEdgeCounterexample
+replaying Lax342547Proofs.Construction
+replaying Lax342547Proofs.Upstream.OAI.Combinatorics.HadwigerMatching.MinorBound
+PASS: Kernel replay completed for the strong edge-colouring counterexamples.

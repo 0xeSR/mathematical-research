@@ -1,0 +1,13 @@
+.DS_Store
+/.lake/
+/verification/hadwiger-counterexample/
+__pycache__/
+*.olean
+*.ilean
+/reports/*.aux
+/reports/*.out
+/reports/*.toc
+/reports/*.fls
+/reports/*.fdb_latexmk
+/reports/*.synctex.gz
+/reports/*.log

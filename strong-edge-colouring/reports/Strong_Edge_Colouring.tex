@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Strong edge-colouring and excluded clique minors}}
+\title{Strong edge-colouring and excluded clique minors}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+I derive counterexamples to the conjectured strong chromatic index
+bound $(k-\tfrac12)\Delta$ for $K_k$-minor-free simple graphs. The
+counterexamples also violate the fractional bound. Along a second
+family, the ratios to the proposed bound converge to $3/2$.
+\end{abstract}
+\section{The conjecture and the core graphs}
+A strong edge-colouring partitions the edges of a graph into induced
+matchings. Its minimum number of colours is $\chi'_s$. The fractional
+version $\chi'_{s,f}$ minimizes the total nonnegative weight of
+induced matchings, subject to each edge receiving covering weight
+at least one. Conjecture 3 of Cames van Batenburg et al.~\cite{strong}
+proposes $\chi'_s(H)\le (k-\tfrac12)\Delta(H)$ for every simple graph
+$H$ with no $K_k$ minor.
+
+I use the existence theorem of~\cite{oai}, which supplies graphs $Q$
+of arbitrarily large orders $n$ with independence number $\alpha(Q)\le2$
+and connected matching number $\operatorname{cm}(Q)<n/100$. A connected
+matching is a matching whose distinct edges have adjacent endpoints.
+For every $n$-vertex graph,
+\[
+ 3h(Q)\le n+4\operatorname{cm}(Q)+2.
+\]
+Indeed, in a clique minor model let $a,b,c$ count branch sets of
+sizes one, two, and at least three. Then $a+2b+3c\le n$. Pairing
+the singleton branch vertices and keeping the two-vertex branch sets
+gives a connected matching of size $\lfloor a/2\rfloor+b$.
+Thus $2a+b\le4\operatorname{cm}(Q)+2$ and the asserted bound follows.
+For the core graphs, this gives $h(Q)<U_n=26n/75+2/3$.
+Setting $k=\lceil U_n\rceil$ gives $h(Q)<k$ and
+$k-\tfrac12<26n/75+7/6$.
+
+\section{Pendant edges and the violation}
+Attach $b$ private leaves to each vertex of $Q$ and let $H_b$ be the
+result. Any clique minor of order at least three in $H_b$ is already
+a minor of $Q$. A branch set containing only leaves would have to be a
+singleton with at most one neighbouring branch set. Every branch set
+therefore meets the core. Removing leaves preserves connectivity, and
+a leaf in a branch set has its parent in that same set, so no adjacency
+between branch sets is lost.
+
+At most two of the $bn$ pendant edges can occur in an induced matching.
+Their parent vertices must be distinct and pairwise nonadjacent in
+$Q$, where $\alpha(Q)\le2$. Summing the fractional covering constraints
+over the pendant edges gives $\chi'_{s,f}(H_b)\ge bn/2$.
+For $b=100n$ and $n\ge8$, the bounds are
+\[
+ \Delta(H_b)\le101n-1,\qquad
+ (k-\tfrac12)\Delta(H_b)
+ < \frac{2626}{75}n^2+\frac{707}{6}n < 50n^2 .
+\]
+The last difference is $n[6744(n-8)+927]/450>0$. Therefore the
+claimed bound fails even for $\chi'_{s,f}$. The orders of $H_b$ are
+unbounded. With one core and $k$ fixed, the gap grows at least
+linearly in $b$ since $n/2-(k-\tfrac12)>(23n-175)/150>0$. This
+also excludes any additive correction of order $o(\Delta)$ for that
+fixed $k$.
+
+\section{A ratio approaching three halves}
+Ryan~\cite{ryan} gives cores $Q_j$ with orders $n_j\to\infty$,
+$\alpha(Q_j)\le2$, $h(Q_j)/n_j\to 1/3$ and $\chi(Q_j)/n_j\to1/2$.
+Attach $b_j=n_j^2$ leaves per vertex and set $k_j=h(Q_j)+1$.
+For sufficiently large $j$ the graph $H_{b_j}$ has no $K_{k_j}$
+minor. Its fractional index is at least $n_j^3/2$. To colour the
+pendant edges, give each core colour a disjoint palette of $b_j$
+colours and use each colour of that palette once at every vertex
+of that core colour. Use a fresh colour for each core edge. This gives
+\[
+ \frac12 n_j^3 \le \chi'_{s,f}(H_{b_j}) \le
+ \chi'_s(H_{b_j})\le n_j^2\chi(Q_j)+|E(Q_j)|.
+\]
+The two indices divided by $n_j^3$ tend to $1/2$. The degree divided
+by $n_j^2$ tends to one, and $(k_j-\tfrac12)/n_j$ tends to $1/3$.
+Consequently both ratios to the conjectured bound tend to $3/2$.
+In particular, each fixed coefficient $c<3/2$ fails in a proposed
+universal bound $(ch(H)+C)\Delta(H)$ with $C$ finite. The target here
+is the simple-graph conjecture in~\cite{strong}.
+
+\paragraph{Formal verification.}
+Lean 4.33.0 verifies arbitrarily large counterexamples to the simple-graph
+strong edge-colouring bound. The proof includes the pendant-edge
+construction, preservation of excluded clique minors, and the strict
+inequality for the maximum degree, and uses the pinned upstream Lean
+proofs of core existence and the matching--minor bound. The fractional
+covering argument and the \(3/2\) limit are analytic deductions.
+
+\paragraph{AI assistance.}
+I relied heavily on OpenAI's GPT-6 and GPT-6.2 to write and revise
+this manuscript, explore proof strategies, check arguments, and prepare
+verification materials. I directed the research and take responsibility
+for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{strong}
+W. Cames van Batenburg, R. de Joannis de Verclos, R. J. Kang and F. Pirot,
+\emph{Strong chromatic index and Hadwiger number}, J. Graph Theory
+100 (2022), 435--457. \href{https://doi.org/10.1002/jgt.22788}{DOI}.
+\bibitem{oai}
+OpenAI, \emph{A counterexample to Hadwiger's conjecture},
+September 2026. \href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-counterexample-to-Hadwigers-conjecture-September-23-2026}{Preprint}.
+\bibitem{ryan}
+J. Ryan, \emph{The Duchet--Meyniel bound is asymptotically sharp for graphs
+with independence number two}, November 2026.
+\href{https://aixiv.online/abs/2611.02966}{Preprint record}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={Counterexamples to the primitive-polytope vertex conjecture}}
+\title{Counterexamples to the primitive-polytope vertex conjecture}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A primitive polytope in dimension twelve has $4{,}352>2^{12}$
+vertices. In dimension eleven, a primitive polytope has $2^{11}$
+vertices and twenty facets, refuting the proposed equality
+characterization. A second construction gives an explicit asymptotic
+vertex-growth rate above $2.16$.
+\end{abstract}
+\section{The construction}
+A full-dimensional bounded intersection of irredundant halfspaces
+is primitive if deleting any facet inequality makes the intersection
+unbounded. Ivanov's Conjecture 6~\cite{ivanov} proposes at most $2^d$
+vertices in dimension $d\ge4$, with equality only for an affine cube.
+The assertion concerns vertex counts. Ivanov's illumination theorem
+concerns directions that can illuminate several vertices at once.
+
+For $m\ge2$, define a polytope in $\mathbb R^{m+2}$ by
+\[
+ P_m=\{(x,y,u):x,y\ge0,\quad |u_i|\le
+ \ell_i(x,y)=m^2+i^2-2ix-y\quad(1\le i\le m)\}.
+\]
+The point $x=y=1/4$, $u=0$ is strictly feasible. The first pair
+of signed inequalities bounds $2x+y$ and each remaining inequality
+bounds its $u_i$. Each displayed inequality defines a facet: for
+$x\ge0$ or $y\ge0$, set the corresponding coordinate to zero
+and leave the rest at the strict point. For a signed inequality
+put just the corresponding $u_i$ at that endpoint. Only the chosen
+inequality is tight in each case. Deleting either base coordinate
+inequality permits the negative coordinate ray. Deleting a signed
+fiber constraint permits the corresponding signed coordinate ray.
+Thus $P_m$ is primitive and has $2m+2$ facets.
+
+\section{Vertex count}
+The base polygon has vertices $(0,0)$, $(0,m^2+1)$, $(m,0)$ and
+\[
+ (i+\tfrac12,m^2-i(i+1))\qquad(1\le i<m).
+\]
+Indeed, the intersection of sloping lines $i,j$ has coordinates
+$((i+j)/2,m^2-ij)$, with slack $(k-i)(k-j)$ in line $k$.
+Nonadjacent lines give a negative slack and adjacent lines are feasible.
+On the axes the binding slopes have indices $1$ and $m$,
+as is seen from $m^2+i^2\ge 2mi$.
+
+A vertex of the lift projects to a base vertex and chooses an endpoint
+in each positive-width interval. Otherwise an interior fiber coordinate
+can move in both directions, or a base decomposition can be lifted
+using the same endpoint signs. Any width zero at the decomposed point
+is zero at both endpoints by affinity and nonnegativity. Conversely,
+a decomposition of a lift of a base vertex must keep the base fixed,
+where the endpoint choices are extreme. The base vertices have
+respectively zero, one, one and two tight widths in the above list.
+Hence
+\[
+ f_0(P_m)=2^m+2\cdot2^{m-1}+(m-1)2^{m-2}=(m+7)2^{m-2}.
+\]
+The displayed examples are $P_9$ and $P_{10}$. The ratio to $2^{m+2}$
+is $(m+7)/16$, which is unbounded. Cartesian products preserve
+primitivity and multiply vertex counts, so the powers of $P_{10}$
+give an excess factor $(17/16)^k$ in dimension $12k$.
+
+\section{A stronger family from cyclic polytopes}
+For a bounded packing polytope $\{z\ge0:Az\le b\}$ with $m$ positive
+rows, replacing each positive row by a signed interval pair gives
+a primitive lift. The same ray argument proves primitivity, and
+the box-fiber argument gives $2^{m-t}$ vertices over a base vertex
+incident to $t$ tight positive rows. This is a partial wedge
+construction~\cite{wedge}.
+
+Take the cyclic polytope $Q$ on $n>r=2k$ moment-curve points in
+dimension $r$, and distinguish its facet $F$ on the first $r$
+vertices. Its facets correspond to $k$ disjoint cycle edges.
+To see this, on the moment curve a supporting hyperplane reduces to
+a polynomial of degree at most $r$. A facet has $r$ vertices by
+Vandermonde independence. At its $r$ simple roots, sign changes force
+adjacent pairs, with the first and last labels allowed to form a
+pair across the end of the cycle. Conversely such pairs give the
+required constant sign at the unselected labels.
+
+For completeness, write $p(t)=\prod_{i=1}^r(t-i)$ and
+$L_j(t)=p(t)/((t-j)p'(j))$, interpreted as a polynomial.
+The affine map with coordinates $2p-L_j$ takes the first $r$ vertices
+to $-e_j$ and all remaining vertices to strictly positive vectors.
+It is invertible because the differences of the Lagrange polynomials
+give the independent tangential coordinates and $p$ supplies the
+last coordinate. The origin is interior to the image since the
+simplex on the negative coordinate vectors and any one strictly
+positive vertex contains zero in its interior. Taking the polar and
+translating by the all-ones vector gives a packing polytope with
+$r$ coordinate facets and $n-r$ positive rows. A facet $T$ of $Q$
+gives a base vertex with $r-|T\cap F|$ tight positive rows. After
+wedging, the vertex count is thus
+\[
+ 2^{n-2r}\sum_{T\text{ a facet of }Q}2^{|T\cap F|}.
+\]
+The lift has dimension $n$. For an explicit $35$-dimensional
+instance take $k=3,n=35$. The weighted sum is $15{,}744$,
+giving $132{,}070{,}244{,}352$ vertices. The sum can be computed by
+the path recurrence $D_{j,t}=D_{j-1,t}+w_{j-1}w_jD_{j-2,t-1}$,
+where $w_j=2$ for $j\le r$ and $w_j=1$ otherwise, and by splitting
+the cycle according to whether the edge $\{n,1\}$ is used.
+
+For the asymptotic family set $n=35s,r=6s,k=3s$. Use $s$ edges
+within the first $6s$ vertices and $2s$ edges within the remaining
+$29s$, with no crossing edges. The number of $t$-edge matchings of
+an $N$-vertex path is $\binom{N-t}{t}$ by subtracting the number of
+earlier edges from each starting index. Every such selection
+has $2s$ endpoints in $F$. The lift consequently has at least
+$2^{25s}\binom{5s}{s}\binom{27s}{2s}$ vertices. Stirling's formula
+gives a lower exponential rate of
+\[
+ \left(2^{15}3^{81}/5^{45}\right)^{1/35}>2.16.
+\]
+Inserting at most $34$ interval factors covers all sufficiently
+large dimensions without changing this lower rate.
+
+\paragraph{Formal verification.}
+Lean 4.33.0 checks the vertex-lifting equivalence, the number of
+vertices above a given base vertex, a strict feasible point, the
+coordinate bounds, the unboundedness after each displayed constraint
+is deleted, and the numerical count and rate checks. The classification
+of all base vertices and the cyclic-polytope argument are analytic
+deductions in this manuscript.
+
+\paragraph{AI assistance.}
+I relied heavily on OpenAI's GPT-6 and GPT-6.2 to write and revise
+this manuscript, explore proof strategies, check arguments, and prepare
+verification materials. I directed the research and take responsibility
+for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ivanov} I. Ivanov, \emph{Illuminating Primitive Polytopes},
+\href{https://arxiv.org/abs/2607.08944}{arXiv:2607.08944}.
+\bibitem{wedge} T. R\"orig and G. M. Ziegler,
+\emph{Polyhedral Surfaces in Wedge Products}, Geom. Dedicata 151
+(2011), 155--173. \href{https://arxiv.org/abs/0908.3159}{arXiv:0908.3159}.
+\end{thebibliography}
+\end{document}

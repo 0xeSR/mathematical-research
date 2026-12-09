@@ -1,0 +1,8 @@
+'BorceaMeanDeviation.quadratic_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaMeanDeviation.coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaMeanDeviation.weighted_quadratic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaMeanDeviation.three_support_factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaMeanDeviation.two_support_factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaMeanDeviation.multiple_root_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaMeanDeviation.mean_deviation_at_most_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BorceaMeanDeviation.mean_deviation_conjecture_three_support' depends on axioms: [propext, Classical.choice, Quot.sound]

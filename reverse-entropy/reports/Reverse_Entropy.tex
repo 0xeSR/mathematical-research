@@ -1,0 +1,343 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Sai Suhas Rangineeni},pdftitle={An unbounded failure of reverse entropy power for symmetric convex measures}}
+\title{An unbounded failure of reverse entropy power for symmetric convex measures}
+\author{Sai Suhas Rangineeni}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An explicit family of compactly supported, centrally symmetric densities
+gives arbitrarily large failures of the Shannon triangle inequality for
+one-dimensional marginal entropy powers. The family has finite negative
+measure-concavity parameters that vary with the construction. The result
+addresses the general convex-measure conjecture of Madiman, Melbourne and Xu
+and related formulations of Li. Lean constructs the marginal densities and
+proves the quantitative Shannon violation. The theorem that certifies measure
+concavity takes the relevant direction of Borell's characterization as an
+explicit hypothesis.
+\end{abstract}
+
+\section{Main theorem}
+The proposed norm is $v\mapsto \exp(h_p(\langle v,Z\rangle))$ for
+nonzero $v$ and zero at the origin, where $h_p$ is R\'enyi entropy
+and $h_1=h$ is Shannon entropy. See Madiman, Melbourne and Xu~\cite{mmx}
+and Li's Conjectures 3.1, 3.2 and 3.4~\cite{li}.
+
+
+For every real \(M>0\), there exists a compactly supported, centrally symmetric, absolutely continuous, \(\kappa\)-concave random vector
+\[ (X,Y)\in\mathbb R^2, \]
+with finite \(\kappa<0\), satisfying
+\[ \boxed{ e^{h(X+Y)} > M\left(e^{h(X)}+e^{h(Y)}\right). } \]
+All nonzero linear projections have finite Rényi entropies of every order.
+
+In particular,
+\[ \boxed{ \sup_{(X,Y)} \frac{e^{h(X+Y)}}{e^{h(X)}+e^{h(Y)}} =\infty, } \]
+where the supremum ranges over the indicated class, allowing the concavity parameter to vary.
+
+This is stronger than disproving the proposed constant \(1\). It establishes that no universal finite replacement constant exists over the full class of symmetric convex measures.
+
+\section{The explicit counterexample}
+
+Choose a real parameter \(L\ge1024\) and define
+\[ \delta=\frac{1}{100L^2}, \qquad \beta=2+\delta, \]
+\[ S=e^{100}, \qquad R=L^2S, \qquad T=Re^{4/\delta}. \]
+Define the convex function
+\[ V(x,y)= \max\left\{ 1,\frac{|x|}{L},|y|, L|x|-(L^2-1)S \right\}. \]
+My counterexample is the probability density
+\[ \boxed{ f(x,y)= C\left[V(x,y)^{-\beta}-T^{-\beta}\right]_+, } \]
+where \(C>0\) is the normalizing constant and
+\[ [z]_+=\max\{z,0\}. \]
+Taking just \(L=1024\) gives a counterexample satisfying
+\[ \boxed{ e^{h(X+Y)} > \frac43\left(e^{h(X)}+e^{h(Y)}\right). } \]
+Larger \(L\) yields unbounded violations.
+
+
+
+The sublevel sets of \(V\) are rectangles. At small scales, they are horizontally elongated. At sufficiently large scales, they are vertically elongated.
+
+The construction balances probability mass between two radically different aspect-ratio regimes. The diagonal projection benefits from the larger dimension in each regime, whereas each coordinate projection benefits from only one.
+
+
+
+\section{Proof}\label{sec:proof}
+
+\subsection{The density satisfies the conjecture's hypotheses}
+
+The function \(V\) is convex because it is the maximum of four convex functions.
+
+It is also invariant under changing either coordinate's sign:
+\[ V(-x,y)=V(x,-y)=V(x,y). \]
+Consequently, \(f\) is centrally symmetric and, more strongly, unconditional.
+
+Its support is contained in the bounded convex set
+\[ \{(x,y):V(x,y)\le T\}. \]
+It is bounded, integrable and positive on a set of positive area. Hence the normalizing constant exists.
+
+I next establish the \(\kappa\)-concavity of the measure.
+
+Put
+\[ s=-\frac1\beta. \]
+On the positive support of \(f\),
+\[ f(x,y)^s = C^{-1/\beta} \frac{V(x,y)} {\left(1-(V(x,y)/T)^\beta\right)^{1/\beta}}. \]
+Define
+\[ g(t)=\frac{t}{(1-(t/T)^\beta)^{1/\beta}}, \qquad 1\le t<T. \]
+Differentiation gives
+\[ g'(t)= \left(1-(t/T)^\beta\right)^{-1-1/\beta}>0 \]
+and
+\[ g''(t)= \frac{(\beta+1)t^{\beta-1}}{T^\beta} \left(1-(t/T)^\beta\right)^{-2-1/\beta} >0. \]
+Thus \(g\) is convex and increasing.
+
+Since \(V\) is convex, \(g\circ V\) is convex. Therefore \(f^s\) is convex on its positive support, establishing \(s\)-concavity for negative \(s\).
+
+Borell's characterization~\cite{borell} gives the measure concavity parameter in dimension two:
+\[ \kappa=\frac{s}{1+2s}. \]
+Substituting \(s=-1/\beta\),
+\[ \boxed{ \kappa=-\frac1{\beta-2}=-100L^2. } \]
+This is finite and lies within the conjecture's allowed range.
+
+
+
+
+Hence the density satisfies the required symmetry and concavity assumptions. \(\square\)
+
+\subsection{Representation as a mixture of uniform rectangles}
+
+For \(1\le t\le T\), write
+\[ K_t=\{(x,y):V(x,y)\le t\}. \]
+Directly from the definition of \(V\),
+\[ K_t=[-a(t),a(t)]\times[-t,t], \]
+where
+\[ a(t)= \min\left\{ Lt,\frac{t+(L^2-1)S}{L} \right\}. \]
+Equivalently,
+\[ a(t)= \begin{cases} Lt,&1\le t\le S,\\[3pt] LS+\dfrac{t-S}{L},&S\le t\le T. \end{cases} \]
+The rectangle has area
+\[ |K_t|=4a(t)t. \]
+The density admits the layer-cake representation
+\[ \left[V(x,y)^{-\beta}-T^{-\beta}\right]_+ = \int_1^T \beta t^{-\beta-1} \mathrm{1}_{K_t}(x,y)\,dt. \]
+Therefore the following sampling procedure generates precisely the counterexample distribution.
+
+First choose a random scale \(Q\) with probability density proportional to
+\[ a(t)t^{-\beta}, \qquad 1\le t\le T. \]
+Then, conditional on \(Q=t\), independently choose
+\[ X\sim\operatorname{Unif}[-a(t),a(t)] \]
+and
+\[ Y\sim\operatorname{Unif}[-t,t]. \]
+To verify this, put
+\[ Z=\int_1^T a(t)t^{-\beta}\,dt. \]
+The density generated by the sampling procedure is
+\[ \begin{aligned} &\int_1^T \frac{a(t)t^{-\beta}}{Z} \frac{\mathrm{1}_{K_t}(x,y)}{4a(t)t}\,dt\\ &=\frac1{4Z} \int_1^T t^{-\beta-1}\mathrm{1}_{K_t}(x,y)\,dt\\ &=\frac1{4\beta Z} \left[V(x,y)^{-\beta}-T^{-\beta}\right]_+. \end{aligned} \]
+This also identifies the exact normalizing constant.
+\[ C=\frac1{4\beta Z}. \]
+
+\subsection{Both elongated regimes carry substantial probability}
+
+Partition the scales into three regimes:
+\[ I=[1,S],\qquad B=(S,R),\qquad O=[R,T]. \]
+Call these the inner, transition and outer regimes.
+
+Let \(m_I,m_B,m_O\) be their unnormalized masses under the scale density
+\[ a(t)t^{-\beta}. \]
+I will prove
+\[ \boxed{ \Pr(Q\in I)>\frac13, \qquad \Pr(Q\in O)>\frac13. } \]
+
+\subsubsection{Inner mass}
+
+On the inner regime, \(a(t)=Lt\). Thus
+\[ \begin{aligned} m_I &=L\int_1^S t^{-1-\delta}\,dt\\ &=L\int_0^{100}e^{-\delta u}\,du. \end{aligned} \]
+Since
+\[ 100\delta=\frac1{L^2}, \]
+it follows that
+\[ 75L\le m_I\le100L. \tag{1} \]
+Indeed, throughout the integration interval,
+\[ e^{-\delta u}\ge e^{-1/L^2}\ge\frac34. \]
+
+\subsubsection{Transition mass}
+
+For \(S\le t\le R\),
+\[ a(t)\le LS+\frac tL. \]
+Consequently,
+\[ \begin{aligned} m_B &\le LS\int_S^R t^{-2-\delta}\,dt +\frac1L\int_S^R t^{-1-\delta}\,dt\\ &\le L+\frac{2\log L}{L}\\ &\le2L. \end{aligned} \tag{2} \]
+
+\subsubsection{Outer mass}
+
+On the outer regime,
+\[ a(t)=\frac{t+(L^2-1)S}{L}\ge\frac tL. \]
+It follows that
+\[ \begin{aligned} m_O &\ge\frac1L\int_R^T t^{-1-\delta}\,dt\\ &=\frac{R^{-\delta}}{L\delta} \left(1-e^{-4}\right). \end{aligned} \]
+For \(L\ge1024\),
+\[ \delta\log R = \frac{100+2\log L}{100L^2} <\frac14. \]
+Therefore
+\[ R^{-\delta}>\frac34. \]
+Also, \(1-e^{-4}>15/16\). Using \(1/(L\delta)=100L\),
+\[ m_O> 100L\cdot\frac34\cdot\frac{15}{16} = \frac{1125}{16}L. \tag{3} \]
+An upper bound is obtained by extending the integral to infinity:
+\[ \begin{aligned} m_O &\le\frac1L\int_R^\infty t^{-1-\delta}\,dt +LS\int_R^\infty t^{-2-\delta}\,dt\\ &\le100L+\frac1L. \end{aligned} \tag{4} \]
+Combining the upper bounds,
+\[ m_I+m_B+m_O\le203L. \]
+Hence
+\[ \Pr(Q\in I)\ge\frac{75}{203}>\frac13 \]
+and
+\[ \Pr(Q\in O)> \frac{1125}{3248}>\frac13. \]
+The lemma follows. \(\square\)
+
+\subsection{Peakedness orders differential entropy}
+
+Let \(U,W\) have bounded, compactly supported, symmetric unimodal densities.
+
+Suppose that for every \(r\ge0\),
+\[ \Pr(|U|\le r)\ge\Pr(|W|\le r). \]
+Then
+\[ \boxed{h(U)\le h(W).} \]
+
+
+
+Let \(u,w\) denote their densities.
+
+Because \(w\) is symmetric unimodal,
+\[ -\log w(x) \]
+is nondecreasing as a function of \(|x|\), with the value \(+\infty\) where \(w=0\).
+
+The assumed stochastic ordering therefore implies
+\[ \mathbb E[-\log w(U)] \le \mathbb E[-\log w(W)] =h(W). \]
+Nonnegativity of relative entropy gives
+\[ h(U) \le -\int_{\mathbb R}u(x)\log w(x)\,dx. \]
+Combining these inequalities yields
+\[ h(U)\le h(W). \]
+All the entropies involved are finite under the stated boundedness and compact-support assumptions. \(\square\)
+
+\subsection{The diagonal projection dominates both coordinate projections within every regime}
+
+Put
+\[ D=X+Y. \]
+Conditional on a fixed scale \(Q=t\), the variables \(X\) and \(Y\) are independent centered uniforms.
+
+For every \(r\ge0\) and every shift \(y\), a centered interval maximizes the mass of a symmetric uniform distribution among intervals of the same length. Hence
+\[ \Pr(|X+y|\le r\mid Q=t) \le \Pr(|X|\le r\mid Q=t). \]
+Averaging over \(Y\) gives
+\[ \Pr(|D|\le r\mid Q=t) \le \Pr(|X|\le r\mid Q=t). \]
+Interchanging \(X,Y\) gives
+\[ \Pr(|D|\le r\mid Q=t) \le \Pr(|Y|\le r\mid Q=t). \]
+Both inequalities survive averaging over any scale regime \(J\).
+
+Furthermore, the conditional densities of \(X,Y,D\) given \(J\) are symmetric unimodal: they are mixtures of symmetric uniforms or convolutions of two symmetric uniforms.
+
+By Lemma 4,
+\[ \boxed{ h(D\mid J)\ge \max\{h(X\mid J),h(Y\mid J)\}. } \tag{5} \]
+I next strengthen this bound in the two elongated regimes.
+
+\subsubsection{Inner regime}
+
+Since \(a(t)=Lt\) throughout \(I\),
+\[ X\mid I\ \overset d=\ L(Y\mid I). \]
+By entropy scaling,
+\[ h(X\mid I)=h(Y\mid I)+\log L. \]
+Using (5),
+\[ \boxed{ h(D\mid I)-h(Y\mid I)\ge\log L. } \tag{6} \]
+
+\subsubsection{Outer regime}
+
+When \(t\ge R=L^2S\),
+\[ a(t) =\frac{t+(L^2-1)S}{L} \le\frac{2t}{L}. \]
+Thus, conditional on every outer scale, \(X\) is more concentrated around zero than \((2/L)Y\). Averaging over the outer regime preserves that ordering.
+
+Applying Lemma 4 and the entropy scaling identity,
+\[ h(X\mid O) \le h\left(\frac2L Y\mid O\right) = h(Y\mid O)-\log(L/2). \]
+Equation (5) now gives
+\[ \boxed{ h(D\mid O)-h(X\mid O)\ge\log(L/2). } \tag{7} \]
+
+\subsection{Combining the regimes produces the violation}
+
+Let \(J\) be the discrete random variable identifying the three regimes.
+
+For any of the three projections \(W\),
+\[ h(W)=h(W\mid J)+I(W;J), \]
+where
+\[ 0\le I(W;J)\le H(J)\le\log3. \]
+Consequently,
+\[ \sum_j p_jh(W\mid J=j) \le h(W) \le \sum_j p_jh(W\mid J=j)+\log3. \tag{8} \]
+Using (5), (7) and (8),
+\[ \begin{aligned} h(D)-h(X) &\ge \sum_j p_j \bigl(h(D\mid j)-h(X\mid j)\bigr) -\log3\\ &\ge p_O\log(L/2)-\log3\\ &>\frac13\log(L/2)-\log3. \end{aligned} \]
+Likewise, using (6),
+\[ h(D)-h(Y)> \frac13\log L-\log3. \]
+In particular,
+\[ h(D)> \max\{h(X),h(Y)\} + \frac13\log(L/2)-\log3. \]
+Exponentiating,
+\[ e^{h(D)}> \frac{(L/2)^{1/3}}{3} \max\{e^{h(X)},e^{h(Y)}\}. \]
+Since the sum of two positive numbers is at most twice their maximum,
+\[ \boxed{ \frac{e^{h(X+Y)}}{e^{h(X)}+e^{h(Y)}} > \frac{(L/2)^{1/3}}6. } \tag{9} \]
+For \(L=1024\), the right-hand side is
+\[ \frac{512^{1/3}}6=\frac43. \]
+As \(L\to\infty\), the right-hand side tends to infinity.
+
+This proves the main theorem. \(\blacksquare\)
+
+
+\section{Consequences}
+
+Every nonzero linear projection has a bounded density and compact support.
+For a fixed such density $g$, one may differentiate $\int g^p$ at $p=1$:
+on the common compact support, $g^q|\log g|$ is bounded uniformly for
+$q$ in any compact subinterval of $(0,\infty)$ containing $1$.
+This proves $h_p\to h$ as $p\to1$. The same strict triangle-inequality
+violation therefore holds for an interval of R\'enyi orders above one.
+
+For Li's entropy-convexity formulation, put $A=e^{h(X)}$, $B=e^{h(Y)}$,
+$U=X/A$ and $W=Y/B$. The pair $(U,W)$ inherits measure concavity from
+$(X,Y)$ under the invertible linear map. Both marginal entropies are zero.
+For $\lambda=A/(A+B)$,
+\[
+ h(\lambda U+(1-\lambda)W)=h(X+Y)-\log(A+B)>0.
+\]
+This exceeds the interpolation of the endpoint entropies. For Li's
+cross-section-body formulation, the Shannon case is the index-zero
+body, whose radial function on unit vectors is
+$\rho(v)=e^{-h(\langle v,(X,Y)\rangle)}$. Its homogeneous gauge fails
+the triangle inequality at $e_1,e_2$. Equivalently, the failure for
+orders $p>1$ near one also gives failures at positive body indices
+$p-1$ using Li's equation (12).
+
+For any fixed $\theta>0$, choose $L$ with $(L/2)^{1/3}/3>2^{1/\theta}$.
+The bound before (9) then gives
+\[
+ e^{\theta h(X+Y)}> e^{\theta h(X)}+e^{\theta h(Y)}.
+\]
+The construction concerns the general class of symmetric convex
+measures, with $\kappa=-100L^2$ varying. The log-concave case and
+bounds for a single fixed $\kappa$ are separate questions.
+
+\section{Formal verification}
+Lean 4.33.0 constructs the planar probability law and the full and
+regime-conditioned densities of \(X,Y,X+Y\). It proves the mixture
+identities, the centered-interval order, the two within-regime scaling
+comparisons, the quantitative bound (9), and its unboundedness. The
+declarations \texttt{shannon\_gap\_at\_1024} and
+\texttt{shannon\_gap\_unbounded} are unconditional and refer to the actual
+projections of the explicit law.
+
+Lean also proves the stated negative-power convexity of the joint density.
+The declaration \texttt{shannon\_counterexamples} takes one external
+theorem as an explicit hypothesis. \texttt{BorellInPlane} converts this
+density property to the \(\kappa\)-concavity of the joint measure.
+The R\'enyi continuation and Li's separate formulations are analytic
+deductions in the manuscript.
+
+\paragraph{AI assistance.}
+I relied heavily on OpenAI's GPT-6 and GPT-6.2 to write and revise
+this manuscript, explore proof strategies, check arguments, and prepare
+verification materials. I directed the research and take responsibility
+for the claims in this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{borell} C. Borell, Convex set functions in $d$-space,
+\emph{Periodica Mathematica Hungarica} 6 (1975), 111--136.
+\bibitem{mmx} M. Madiman, J. Melbourne and P. Xu,
+Forward and reverse entropy power inequalities in convex geometry,
+\href{https://arxiv.org/abs/1604.04225}{arXiv:1604.04225}.
+\bibitem{li} J. Li, R\'enyi entropy power inequality and a reverse,
+\href{https://arxiv.org/abs/1704.02634}{arXiv:1704.02634}.
+\end{thebibliography}
+\end{document}

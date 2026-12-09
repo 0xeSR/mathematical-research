@@ -1,0 +1,10 @@
+replaying ReverseEntropyDensity
+replaying ReverseEntropyGeometry
+replaying ReverseEntropyLayers
+replaying ReverseEntropyMass
+replaying ReverseEntropyOrder
+replaying ReverseEntropyShannon
+replaying ReverseEntropyProjections
+replaying ReverseEntropyKernels
+replaying ReverseEntropy
+PASS: Kernel replay completed for all nine modules.
