@@ -1,4 +1,4 @@
-# Mathematical research
+# Mathematical research by Sai Suhas Rangineeni
 
 Each project includes its manuscript, editable LaTeX, and the verification
 material listed in its README.
