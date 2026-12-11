@@ -1,0 +1,118 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Verification supplement for the Merino--Welsh manuscripts},
+  pdfauthor={Sai Suhas Rangineeni},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Verification supplement for the Merino--Welsh manuscripts}
+\author{Sai Suhas Rangineeni}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\subsection{Formal verification}\label{formal-verification}
+
+The accompanying Lean 4.33.0 development elaborates without warnings and
+passes kernel replay and a transitive axiom audit. It uses the standard
+Lean axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.
+
+\textbf{Rectangular grids.} Lean checks the midpoint certificates, their
+cosine comparisons, the radical bounds, and the orientation-extension
+factor. The all-index scalar theorems are:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{grid\_acyclic\_from\_bounds} and
+  \texttt{grid\_product\_from\_bounds} for rectangles;
+\item
+  \texttt{ladder\_product\_from\_bounds} and
+  \texttt{grid\_path\_from\_counts} for ladders and paths.
+\end{itemize}
+
+The manuscript supplies the orientation bounds, planar duality, and the
+spectral and integral estimates used by these theorems.
+
+\textbf{Three-spoke reduction.} In Lean,
+\texttt{mixed\_spoke\_directions} checks the six mixed direction
+patterns. The theorems \texttt{three\_spoke\_weighted} and
+\texttt{three\_spoke\_from\_counts} derive the factor \(10/9\) and
+strictness from the counting identities, count comparisons, and five
+smaller product inequalities. The manuscript supplies the graph counting
+arguments and the minimum-counterexample corollary.
+
+\subsection{Exact finite checks}\label{exact-finite-checks}
+
+The Python checker computes exact cofactors for \textbf{45} rectangular
+sizes up to transposition and checks \textbf{seven} of those by
+orientation enumeration, rank-subset sums, and planar duality. It also
+checks the three-spoke identities and the quantitative inequality on
+\textbf{six} exteriors. A C++ screen checks \textbf{4,857,664} labeled
+edge decorations of simple 3-edge-connected cores through order six,
+with zero violations. These checks cover the stated finite ranges. The
+unrestricted graph conjecture remains open in the sources reviewed.
+
+From the project directory, run \texttt{./verify.sh} to replay Lean and
+the Python checks, or \texttt{./verify.sh\ -\/-screen} to include the
+C++ search. The README gives the pinned Mathlib revision and links to
+the logs.
+
+I relied heavily on OpenAI's GPT-6.2 to write and revise the manuscripts
+and this supplement, explore proof strategies, check arguments, and
+prepare verification materials. I directed the research and take
+responsibility for the manuscripts.
+
+\end{document}

@@ -1,0 +1,12 @@
+'MerinoWelsh.midpoint_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.orientation_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.grid_acyclic_from_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.grid_product_from_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.ladder_product_from_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.grid_path_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.three_spoke_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.three_spoke_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.midpoint_cosine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.grid_radical_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MerinoWelsh.mixed_spoke_directions' does not depend on any axioms
+PASS: transitive axiom audit for 11 Lean theorems

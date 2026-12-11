@@ -1,0 +1,7 @@
+n=3 cores=0 assignments=0 MW violations=0 local minima=0 including flips=0
+n=4 cores=1 assignments=64 MW violations=0 local minima=0 including flips=0
+4 vertices 0-1S 0-2P 0-3S 1-2S 1-3P 2-3P gives (348,348,205)
+n=5 cores=26 assignments=9984 MW violations=0 local minima=0 including flips=0
+5 vertices 0-1S 0-2S 0-3P 0-4S 1-3S 1-4P 2-3P 2-4P gives (2682,2682,1413)
+n=6 cores=1858 assignments=4847616 MW violations=0 local minima=0 including flips=0
+6 vertices 0-3P 0-4P 0-5S 1-3P 1-4S 1-5P 2-3S 2-4P 2-5P gives (2814,21006,3888)

@@ -1,0 +1,10 @@
+Exact rational constants: passed
+2 by 2: alpha=14, alpha*=2, tau=4
+3 by 2: alpha=98, alpha*=6, tau=15
+3 by 3: alpha=2398, alpha*=78, tau=192
+4 by 2: alpha=686, alpha*=18, tau=56
+4 by 3: alpha=58670, alpha*=1014, tau=2415
+5 by 2: alpha=4802, alpha*=54, tau=209
+6 by 2: alpha=33614, alpha*=162, tau=780
+Exact rectangular grid checks: 45 sizes
+Exact three-branch replacement checks: 6 exteriors
